@@ -1,0 +1,5 @@
+# Copy to your project root. Point aider at the served endpoint.
+read: [CONVENTIONS.md]
+openai-api-base: http://127.0.0.1:8000/v1
+openai-api-key: replace-me          # use your real key via env, not in a committed file
+model: openai/trapeze

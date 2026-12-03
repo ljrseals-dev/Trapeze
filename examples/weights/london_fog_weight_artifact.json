@@ -1,0 +1,124 @@
+{
+  "artifact_type": "WeightCheckpointArtifact",
+  "schema_version": "london-fog-0.1",
+  "model": {
+    "name": "tiny_mlp_example",
+    "architecture": {
+      "activation": "relu",
+      "hidden_dim": 8,
+      "input_dim": 4,
+      "output_dim": 2
+    }
+  },
+  "weights": {
+    "layer1.bias": [
+      0.01,
+      -0.03,
+      0.02,
+      0.0,
+      -0.01,
+      0.04,
+      -0.02,
+      0.01
+    ],
+    "layer1.weight": [
+      [
+        0.12,
+        -0.45,
+        0.33,
+        0.08
+      ],
+      [
+        -0.21,
+        0.67,
+        -0.14,
+        0.55
+      ],
+      [
+        0.39,
+        -0.02,
+        0.71,
+        -0.28
+      ],
+      [
+        -0.58,
+        0.19,
+        0.04,
+        0.42
+      ],
+      [
+        0.25,
+        -0.61,
+        0.17,
+        -0.09
+      ],
+      [
+        0.48,
+        0.11,
+        -0.36,
+        0.63
+      ],
+      [
+        -0.07,
+        0.52,
+        0.29,
+        -0.44
+      ],
+      [
+        0.31,
+        -0.18,
+        0.66,
+        0.05
+      ]
+    ],
+    "layer2.bias": [
+      0.05,
+      -0.02
+    ],
+    "layer2.weight": [
+      [
+        0.22,
+        -0.31,
+        0.15,
+        0.48,
+        -0.09,
+        0.37,
+        0.12,
+        -0.25
+      ],
+      [
+        -0.41,
+        0.18,
+        0.53,
+        -0.07,
+        0.29,
+        -0.16,
+        0.44,
+        0.03
+      ]
+    ]
+  },
+  "metadata": {
+    "created": "2026-12-03",
+    "dtype": "float32",
+    "notes": "Toy example weights only. Not a trained model of any significance. Prepared as a London Fog compatible WeightCheckpointArtifact for deterministic JCS hashing and future ceremony anchoring.",
+    "parameter_count": 50,
+    "sparsity_target_max": 0.001,
+    "source": "user-supplied toy MLP"
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash_alg": "SHA-256",
+    "content_hash": "00413dc7db5b8432f7c347b9a4f5bab9b197f25336f46fba0605154937a8b269",
+    "signature": null,
+    "signature_alg": null,
+    "jwk": null
+  },
+  "london_fog": {
+    "hypothesis_required": true,
+    "edit_authorized": false,
+    "ceremony_status": "UNANCHORED",
+    "reversible": true,
+    "atomic_checkpoint": true
+  }
+}

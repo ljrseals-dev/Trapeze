@@ -1,0 +1,17 @@
+# vLLM config: DeepSeek-V3 / R1 (671B MoE, FP8) on ONE rented 8x H200 node.
+# Weights are ~700 GB, so 8x H100 80GB (640 GB) will NOT fit; use H200/B200,
+# or a 4-bit quantized checkpoint on 8x H100.
+
+model: deepseek-ai/DeepSeek-V3           # or deepseek-ai/DeepSeek-R1 for reasoning
+served-model-name: trapeze
+host: 127.0.0.1                          # reach it via SSH tunnel; 0.0.0.0 only behind firewall/auth
+port: 8000
+api-key: replace-me                      # require a key if the port is ever exposed
+tensor-parallel-size: 8
+enable-expert-parallel: true             # spread the 256 routed experts across the 8 GPUs
+max-model-len: 65536                     # raise toward 131072 if KV-cache memory allows
+gpu-memory-utilization: 0.92
+dtype: auto
+trust-remote-code: false                 # try false first; set true only if loading fails and you've audited the repo
+
+# Send prompts/trapeze_system.txt as the "system" message from the client.

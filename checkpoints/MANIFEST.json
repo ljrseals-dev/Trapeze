@@ -1,0 +1,22 @@
+{
+  "model": "trapeze-nano",
+  "warning": "Toy char-level model. Not Trapeze. Memorizes its small corpus.",
+  "files": {
+    "trapeze-nano-int8.safetensors": {
+      "sha256": "a4b53f8380f17f30ca2e5d964d8751206b27373626d21506e3bfdba2bf2053f2",
+      "bytes": 1024172
+    },
+    "trapeze-nano.json": {
+      "sha256": "56c812775ba6ccc980ad5635917a6dcfe02b96f0565a715ba02dc4473e277104",
+      "bytes": 667
+    },
+    "trapeze-nano.safetensors": {
+      "sha256": "c30dce796d95777c5f3c6e4a341cd3d232f7bf349434a99d3dba1f3f4248817d",
+      "bytes": 3395952
+    },
+    "quantization_report.json": {
+      "sha256": "903814f4900a3bf6c7cf1c976b361df89a55a4dba28777c898657d58f5333e7f",
+      "bytes": 191
+    }
+  }
+}

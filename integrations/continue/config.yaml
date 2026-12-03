@@ -1,0 +1,12 @@
+name: Trapeze
+version: 0.0.1
+schema: v1
+models:
+  - name: Trapeze
+    provider: openai
+    model: trapeze
+    apiBase: http://127.0.0.1:8000/v1
+    apiKey: replace-me
+    roles: [chat, edit, apply]
+rules:
+  - Correctness first, then security, then maintainability. Parameterized SQL, no shell=True, no unsafe deserialization, no hardcoded secrets. Small testable steps; run tests and report results honestly.

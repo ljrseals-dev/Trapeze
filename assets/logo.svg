@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="520" viewBox="0 0 1320 520">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#22a6b3"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#4f7cf0"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d83f2"/><stop offset="1" stop-color="#4c3fc4"/></linearGradient>
+  </defs>
+  <rect width="1320" height="520" fill="#ffffff"/>
+  <!-- trapezeoid mark: three stacked bands (experts), narrow top to wide base -->
+  <g transform="translate(80,90)">
+    <polygon points="110,0 250,0 262,92 98,92" fill="url(#g1)"/>
+    <polygon points="94,112 266,112 280,204 80,204" fill="url(#g2)" />
+    <polygon points="76,224 284,224 300,316 60,316" fill="url(#g3)"/>
+  </g>
+  <text x="470" y="320" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="190" font-weight="700" fill="#14213d" letter-spacing="-4">Trapeze</text>
+  <text x="476" y="410" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="38" fill="#5b6b8c" letter-spacing="3">SECURE, CORRECT CODE</text>
+</svg>

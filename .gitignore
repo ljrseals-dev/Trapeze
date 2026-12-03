@@ -1,0 +1,4 @@
+.rag_index.json
+.env
+out/
+__pycache__/

@@ -1,0 +1,12 @@
+{
+  "model_path": "deepseek-ai/DeepSeek-V3",
+  "served_model_name": "trapeze",
+  "tp_size": 8,
+  "ep_size": 8,
+  "context_length": 65536,
+  "mem_fraction_static": 0.85,
+  "trust_remote_code": false,
+  "api_key": "replace-me",
+  "host": "127.0.0.1",
+  "port": 30000
+}

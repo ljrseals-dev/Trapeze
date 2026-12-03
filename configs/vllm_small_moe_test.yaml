@@ -1,0 +1,13 @@
+# vLLM config: cheap pipeline test with a small MoE (Qwen3-30B-A3B, ~3B active).
+# Fits one 48-80 GB GPU with a quantized checkpoint, or 2 GPUs in bf16.
+model: Qwen/Qwen3-30B-A3B
+served-model-name: trapeze
+host: 127.0.0.1
+port: 8000
+api-key: replace-me
+tensor-parallel-size: 1                  # raise to 2 for bf16 on 2x 48 GB
+# enable-expert-parallel: true           # only useful with tensor-parallel-size > 1
+max-model-len: 32768
+gpu-memory-utilization: 0.90
+dtype: auto
+trust-remote-code: false

@@ -1,0 +1,8 @@
+# Verified to import and match scripts' API on 2026-12-03 (CPU sandbox; no GPU run).
+torch==2.15.0
+transformers==5.25.1
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+accelerate==1.16.0
+PyYAML==6.0.3
