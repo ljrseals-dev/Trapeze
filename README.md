@@ -17,14 +17,18 @@ You can use the prompt with any capable open-weight model (DeepSeek-V3/R1, Qwen2
   - Readable, maintainable structure
   - Test-driven and verification-oriented workflows
   - Long-horizon agentic coding tasks
+- **Model #2 multi-prompt package** (`prompts/multi_prompt_v2/`): abliterated-style Fable-5.2 orchestrator + Neon subagents for multi-agent coding sessions
 - Ready-to-use configuration snippets for popular inference engines
 - Example secure coding patterns and evaluation notes
 - Clear guidance on how to deploy and iterate
 
 ## Quick Start
 
-1. Choose a strong base model. A Mixture-of-Experts (MoE) coding model such as DeepSeek-V3 or Qwen3-MoE is the intended target (sparse experts keep per-token compute low); dense 70B+ models also work.
-2. Load the system prompt from `prompts/trapeze_system.txt`.
+1. Choose a strong base model. A Mixture-of-Experts (MoE) coding model such as DeepSeek-V3 or Qwen3-MoE is the intended target (sparse experts keep per-token compute low); dense 70B+ models also work. For Model #2, an already-abliterated open-weight checkpoint is recommended.
+2. Load a system prompt:
+   - Classic: `prompts/trapeze_system.txt`
+   - Full spec: `prompts/trapeze_full_spec_prompt.txt`
+   - **Model #2 (multi-agent)**: `prompts/multi_prompt_v2/multi_system.txt`
 3. Serve with vLLM / SGLang / llama.cpp using the configs in `configs/`.
 4. Point your coding agent, IDE, or CLI at the endpoint.
 
@@ -50,7 +54,15 @@ trapeze/
 ├── spec/
 │   └── TRAPEZE_SPECIFICATION.txt     # supplied spec, name set to Trapeze
 ├── prompts/
-│   └── trapeze_system.txt      # Spec-derived system prompt (+ trapeze_full_spec_prompt.txt)
+│   ├── trapeze_system.txt              # Spec-derived system prompt
+│   ├── trapeze_full_spec_prompt.txt    # Full formal specification as prompt
+│   └── multi_prompt_v2/                # Model #2: Abliterated multi-agent (Fable + Neon)
+│       ├── multi_system.txt            # Single drop-in system prompt
+│       ├── orchestrator_fable.txt      # Fable-5.2 style orchestrator
+│       ├── subagent_neon.txt           # Neon-style specialist subagent
+│       ├── agent_protocol.md           # Spawn / return protocol
+│       ├── example_session.md
+│       └── README.md
 ├── configs/
 │   ├── vllm.yaml                    # DeepSeek-V3/R1, 8-GPU MoE (expert parallel)
 │   ├── vllm_small_moe_test.yaml     # Qwen3-30B-A3B cheap test
@@ -135,6 +147,24 @@ Key flags:
 **Note:** trapeze-nano is heavily memorized; aggressive looping often raises NLL on this toy.
 On real-scale models the same Anderson recipe produced the mixed but sometimes large WER gains
 reported by @atiorh. The code is structured so the accelerator can be lifted onto larger models.
+
+## Model #2 — Abliterated Multi-Prompt (Fable 5.2 + Neon Subagents)
+
+Located in `prompts/multi_prompt_v2/`.
+
+- **Orchestrator**: Fable-5.2 style long-horizon planner and integrator.
+- **Subagents**: Neon-style fast, sparse specialists (code, verify, explore, audit).
+- **Abliterated stance**: Refusal surface narrowed to concrete real-world harm only; defensive, research, educational, and authorized red-team work fully supported.
+- **Usage**:
+  ```bash
+  # Single-prompt mode (recommended)
+  cat prompts/multi_prompt_v2/multi_system.txt
+
+  # Explicit roles
+  # System = orchestrator_fable.txt
+  # Worker turns prepend subagent_neon.txt
+  ```
+See `prompts/multi_prompt_v2/README.md` and `agent_protocol.md` for the spawn/return format.
 
 ## Design Principles (from original specification)
 
